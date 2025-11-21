@@ -1,0 +1,1193 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pipiolo - Papelería y Miscelánea</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 5;
+            padding: 20;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #2563eb;
+            --secondary: #1e40af;
+            --accent: #f59e0b;
+            --dark: #1e293b;
+            --light: #f8fafc;
+            --success: #10b981;
+            --danger: #ef4444;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--dark);
+            background: var(--light);
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s;
+            font-weight: 500;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+
+        .hero {
+            background: linear-gradient(135deg, rgba(37, 99, 235, 0.9), rgba(30, 64, 175, 0.9)),
+                        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><rect fill="%232563eb" width="1200" height="600"/><g fill="%231e40af"><circle cx="100" cy="100" r="50"/><circle cx="300" cy="200" r="40"/><circle cx="500" cy="150" r="60"/><circle cx="700" cy="250" r="45"/><circle cx="900" cy="100" r="55"/><circle cx="1100" cy="200" r="50"/></g></svg>');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            text-align: center;
+            padding: 6rem 2rem;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            animation: fadeInDown 1s;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            animation: fadeInUp 1s;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 0.8rem 2rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: 600;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #d97706;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(245, 158, 11, 0.4);
+        }
+
+        .btn-secondary {
+            background: white;
+            color: var(--primary);
+        }
+
+        .btn-secondary:hover {
+            background: var(--light);
+            transform: translateY(-2px);
+        }
+
+        .btn-success {
+            background: var(--success);
+            color: white;
+        }
+
+        .btn-success:hover {
+            background: #059669;
+        }
+
+        .btn-danger {
+            background: var(--danger);
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background: #dc2626;
+        }
+
+        .btn-small {
+            padding: 0.4rem 0.8rem;
+            font-size: 0.85rem;
+            border-radius: 6px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: var(--dark);
+            position: relative;
+            padding-bottom: 1rem;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: var(--accent);
+            border-radius: 2px;
+        }
+
+        .admin-section {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            margin-bottom: 2rem;
+        }
+
+        .admin-controls {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .search-box {
+            flex: 1;
+            min-width: 250px;
+            position: relative;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 0.8rem 3rem 0.8rem 1.5rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 50px;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        .search-box input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2);
+        }
+
+        .search-box i {
+            position: absolute;
+            right: 1.5rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #94a3b8;
+            font-size: 1.2rem;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(37, 99, 235, 0.2);
+        }
+
+        .product-image-container {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, #f8fafc, #e2e8f0);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .product-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .product-icon-fallback {
+            font-size: 4rem;
+            color: var(--primary);
+            opacity: 0.3;
+        }
+
+        .product-content {
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .product-name {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--dark);
+            font-size: 1rem;
+            flex-grow: 1;
+            min-height: 40px;
+        }
+
+        .product-price {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--success);
+            text-align: center;
+            padding-top: 0.5rem;
+            border-top: 2px solid #f1f5f9;
+        }
+
+        .product-actions {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: 1rem;
+            padding-top: 0.5rem;
+            border-top: 2px solid #f1f5f9;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            max-width: 500px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .modal-header h2 {
+            color: var(--dark);
+        }
+
+        .close-btn {
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #64748b;
+            background: none;
+            border: none;
+        }
+
+        .close-btn:hover {
+            color: var(--danger);
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--dark);
+            font-weight: 600;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.8rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .image-preview {
+            width: 100%;
+            max-height: 200px;
+            margin-top: 0.5rem;
+            border-radius: 8px;
+            object-fit: contain;
+            border: 2px solid #e2e8f0;
+            display: none;
+        }
+
+        .image-preview.active {
+            display: block;
+        }
+
+        .file-input-wrapper {
+            position: relative;
+            overflow: hidden;
+            display: inline-block;
+            width: 100%;
+        }
+
+        .file-input-wrapper input[type=file] {
+            position: absolute;
+            left: -9999px;
+        }
+
+        .file-input-label {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 0.8rem;
+            background: var(--light);
+            border: 2px dashed #cbd5e1;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            color: #64748b;
+        }
+
+        .file-input-label:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+            background: #eff6ff;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .service-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+            text-align: center;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 8px 25px rgba(37, 99, 235, 0.2);
+        }
+
+        .service-icon {
+            font-size: 3rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .service-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--dark);
+        }
+
+        .service-card p {
+            color: #64748b;
+            line-height: 1.6;
+        }
+
+        .tech-info-banner {
+            background: linear-gradient(135deg, #6366f1, #8b5cf6);
+            color: white;
+            padding: 2rem;
+            border-radius: 15px;
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+        }
+
+        .tech-info-content {
+            flex: 1;
+            min-width: 250px;
+        }
+
+        .tech-info-content h3 {
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .tech-info-content p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .tech-contact-btn {
+            background: white;
+            color: #6366f1;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.3s;
+        }
+
+        .tech-contact-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 15px rgba(255,255,255,0.3);
+        }
+
+        .contact-section {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .contact-card {
+            background: rgba(255,255,255,0.1);
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+        }
+
+        .contact-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .contact-card h3 {
+            margin-bottom: 0.5rem;
+        }
+
+        .contact-form {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            max-width: 600px;
+            margin: 2rem auto;
+        }
+
+        footer {
+            background: var(--dark);
+            color: white;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #25d366;
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4);
+            cursor: pointer;
+            transition: all 0.3s;
+            z-index: 1000;
+            text-decoration: none;
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 20px rgba(37, 211, 102, 0.6);
+        }
+
+        .no-results {
+            text-align: center;
+            padding: 3rem;
+            color: #64748b;
+            font-size: 1.2rem;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                gap: 0.5rem;
+                font-size: 0.85rem;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .admin-controls {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">
+                <i class="fas fa-store"></i>
+                Pipiolo
+            </div>
+            <ul class="nav-links">
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#servicios">Servicios</a></li>
+                <li><a href="#productos">Productos</a></li>
+                <li><a href="#servidor">Servidor Técnico</a></li>
+                <li><a href="#contacto">Contacto</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero" id="inicio">
+        <h1>Pipiolo - Tu Miscelánea de Confianza</h1>
+        <p>Papelería, impresiones, fotocopias y más de 200 productos</p>
+        <div class="cta-buttons">
+            <a href="#productos" class="btn btn-primary">Ver Catálogo</a>
+            <a href="#contacto" class="btn btn-secondary">Contáctanos</a>
+        </div>
+    </section>
+
+    <section class="container" id="servicios">
+        <h2 class="section-title">Nuestros Servicios</h2>
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="service-icon">
+                    <i class="fas fa-print"></i>
+                </div>
+                <h3>Fotocopias</h3>
+                <p>Servicio de fotocopiado rápido y de alta calidad en blanco y negro o color.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">
+                    <i class="fas fa-file-image"></i>
+                </div>
+                <h3>Impresiones</h3>
+                <p>Impresiones a color y blanco y negro en diferentes formatos y tamaños.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">
+                    <i class="fas fa-shopping-bag"></i>
+                </div>
+                <h3>Gran Variedad</h3>
+                <p>Más de 200 productos diferentes para estudiantes, oficina y hogar.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">
+                    <i class="fas fa-clock"></i>
+                </div>
+                <h3>Atención Rápida</h3>
+                <p>Servicio eficiente y personalizado para todas tus necesidades.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">
+                    <i class="fas fa-laptop-code"></i>
+                </div>
+                <h3>Servidor Técnico</h3>
+                <p>Soporte técnico, reparaciones y servicios informáticos especializados.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="container" id="servidor">
+        <h2 class="section-title">Servidor Técnico</h2>
+        
+        <div class="tech-info-banner">
+            <div class="tech-info-content">
+                <h3><i class="fas fa-user-tie"></i> Angel Benavides</h3>
+                <p>Técnico Especializado en Reparaciones</p>
+            </div>
+            <a href="https://wa.me/573224966823" target="_blank" class="tech-contact-btn">
+                <i class="fab fa-whatsapp"></i> +57 322 496 6823
+            </a>
+        </div>
+
+        <div class="admin-section">
+            <div style="text-align: center; margin-bottom: 2rem;">
+                <i class="fas fa-tools" style="font-size: 3rem; color: var(--primary); margin-bottom: 1rem;"></i>
+                <h3 style="color: var(--dark); margin-bottom: 0.5rem;">Gestión de Servicios Técnicos</h3>
+                <p style="color: #64748b;">Funcionalidad próximamente disponible</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="container" id="productos">
+        <h2 class="section-title">Catálogo de Productos</h2>
+        
+        <div class="admin-section">
+            <div class="admin-controls">
+                <div class="search-box">
+                    <input type="text" id="searchInput" placeholder="Buscar productos...">
+                    <i class="fas fa-search"></i>
+                </div>
+                
+                    <button class="btn btn-primary" onclick="exportToCSV()">
+                        <i class="fas fa-download"></i> Exportar
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="products-grid" id="productsContainer"></div>
+        <div class="no-results" id="noResults" style="display: none;">
+            <i class="fas fa-search" style="font-size: 3rem; margin-bottom: 1rem; display: block;"></i>
+            No se encontraron productos
+        </div>
+    </section>
+
+    <section class="contact-section" id="contacto">
+        <div class="container">
+            <h2 class="section-title" style="color: white;">Contáctanos</h2>
+            <div class="contact-grid">
+                <div class="contact-card">
+                    <div class="contact-icon">
+                        <i class="fas fa-phone"></i>
+                    </div>
+                    <h3>Teléfono</h3>
+                    <p>+57 300 492 6412</p>
+                </div>
+                <div class="contact-card">
+                    <div class="contact-icon">
+                        <i class="fas fa-envelope"></i>
+                    </div>
+                    <h3>Email</h3>
+                    <p>moisestomas151@gmail.com</p>
+                </div>
+                <div class="contact-card">
+                    <div class="contact-icon">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                    <h3>Ubicación</h3>
+                    <p>Sincelejo, Sucre</p>
+                </div>
+                <div class="contact-card">
+                    <div class="contact-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <h3>Horario</h3>
+                    <p>Lun - Sáb: 8:00 AM - 7:00 PM<br>Dom: 12:00 PM - 10:00 PM</p>
+                </div>
+            </div>
+
+            <div class="contact-form">
+                <h3 style="color: var(--dark); margin-bottom: 1.5rem; text-align: center;">Envíanos un Mensaje</h3>
+                <form id="contactForm">
+                    <div class="form-group">
+                        <label>Nombre</label>
+                        <input type="text" name="nombre" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Teléfono</label>
+                        <input type="tel" name="telefono" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Mensaje</label>
+                        <textarea name="mensaje" required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">Enviar Mensaje</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2025 Pipiolo - Papelería y Miscelánea. Todos los derechos reservados.</p>
+        <p>Desarrollado con <i class="fas fa-heart" style="color: #f59e0b;"></i> para nuestros clientes</p>
+    </footer>
+
+    <a href="https://wa.me/573004926412" target="_blank" class="whatsapp-float" title="Chatea con nosotros">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <div class="modal" id="productModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle">Agregar Producto</h2>
+                <button class="close-btn" onclick="closeModal()">&times;</button>
+            </div>
+            <form id="productForm">
+                <input type="hidden" id="productIndex">
+                <div class="form-group">
+                    <label>Nombre del Artículo</label>
+                    <input type="text" id="productName" required>
+                </div>
+                <div class="form-group">
+                    <label>Imagen del Producto</label>
+                    <input type="text" id="productImageUrl" placeholder="URL de la imagen (opcional)">
+                    <div class="file-input-wrapper" style="margin-top: 0.5rem;">
+                        <input type="file" id="productImageFile" accept="image/*" onchange="handleImageUpload(event)">
+                        <label for="productImageFile" class="file-input-label">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                            <span>O subir imagen desde tu dispositivo</span>
+                        </label>
+                    </div>
+                    <img id="imagePreview" class="image-preview" alt="Vista previa">
+                </div>
+                <div class="form-group">
+                    <label>Cantidad</label>
+                    <input type="number" id="productQuantity" required min="0">
+                </div>
+                <div class="form-group">
+                    <label>Valor Docena</label>
+                    <input type="number" id="productDocena" required min="0">
+                </div>
+                <div class="form-group">
+                    <label>Costo Unidad</label>
+                    <input type="number" id="productCosto" required min="0">
+                </div>
+                <div class="form-group">
+                    <label>Valor Venta</label>
+                    <input type="number" id="productVenta" required min="0">
+                </div>
+                <div style="display: flex; gap: 1rem;">
+                    <button type="submit" class="btn btn-success" style="flex: 1;">
+                        <i class="fas fa-save"></i> Guardar
+                    </button>
+                    <button type="button" class="btn btn-secondary" onclick="closeModal()" style="flex: 1;">
+                        Cancelar
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        let productos = [
+            {articulo: "Cuaderno 100 hojas", cantidad: 0, valorDocena: 0, costoUnidad: 0, valorVenta: 0, imagen:"https://panafargo.com/wp-content/uploads/2024/08/cuaderno-cosido-imagenes-x100-hojas-cuadriculado-2025.jpg"},       
+            {articulo: "Cuaderno 50 hojas", cantidad: 0, valorDocena: 0, costoUnidad: 0, valorVenta: 0, imagen: "https://panafargo.com/wp-content/uploads/2024/08/cuaderno-cosido-imagenes-x100-hojas-cuadriculado-2025.jpg"},
+            {articulo: "Colbon barra pequeño 8GR", cantidad: 0, valorDocena: 0, costoUnidad: 0, valorVenta: 0, imagen: "https://papeleriaelpinguino.com/web/wp-content/uploads/2025/03/Pegante-8g-barra-sipega.png"},
+            {articulo: "Colbon barra grande", cantidad: 0, valorDocena: 0, costoUnidad: 0, valorVenta: 0, imagen: "https://www.suescun.com.co/wp-content/uploads/2021/06/10119-1-AGUA.jpg"},
+            {articulo: "Colbon marfil (peq) 40g", cantidad: 0, valorDocena: 0, costoUnidad: 0, valorVenta: 0, imagen: "https://images.rappi.com/products/1693190112929_1693190111046_1693190110724.jpg"},  
+            {articulo: "Colbon pequeño liquido 20g", cantidad: 0, valorDocena: 0, costoUnidad: 0, valorVenta: 0, imagen: "https://www.suescun.com.co/wp-content/uploads/2021/06/pegante-sipega-20gr-1.jpg"},
+            {articulo: "Colbon liquido grande", cantidad: 0, valorDocena: 0, costoUnidad: 0, valorVenta: 0, imagen: "https://labodegaeconomica.com/cdn/shop/products/Pegante-liquido-blanco-MARFIL-250gr-x-UNIDAD_jpg.jpg?v=1660871860"},
+            {articulo: "Cartulina entera", cantidad: 0, valorDocena: 0, costoUnidad: 0, valorVenta: 0, imagen: "https://panafargo.com/wp-content/uploads/2024/08/Cartulina-Plana-De-Colores-Fluorescen-plana-tonos-Panafargo-1.png"},
+            {articulo: "Cartulina de colores pastel 1/8", cantidad: 0, valorDocena: 0, costoUnidad: 0, valorVenta: 0, imagen: "https://www.grafitos.com.co/wp-content/uploads/2022/10/cartulina-pastel.jpg "},
+            {articulo: "Cartulina fluorescente 1/8", cantidad: 0, valorDocena: 0, costoUnidad: 0, valorVenta: 0, imagen: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSoc-U_ju-wMFIm_6ODepXqw4bGju_3F6W6ww&s"},
+            {articulo: "Cartulina negra entera", cantidad: 0, valorDocena: 0, costoUnidad: 0, valorVenta: 0, imagen:"https://www.papyser.com/catalogo/2419485.jpg"},
+            {articulo: "Cartulina roja", cantidad: 0, valorDocena: 0, costoUnidad: 0, valorVenta: 0, imagen: "https://www.papyser.com/catalogo/9619460.jpg"},
+            {articulo: "Cartulina morada", cantidad: 0, valorDocena: 0, costoUnidad: 0, valorVenta: 0, imagen: "https://www.papyser.com/catalogo/9619452.jpg"},
+            {articulo: "Carton paja", cantidad: 0, valorDocena: 0, costoUnidad: 0, valorVenta: 0, imagen: "https://www.suescun.com.co/wp-content/uploads/2021/06/12436-1.jpg"},
+            {articulo: "Papel bon", cantidad: 0, valorDocena: 0, costoUnidad: 0, valorVenta: 0, imagen: "https://http2.mlstatic.com/D_NQ_NP_866350-MCO93054265278_092025-O.webp"},
+            {articulo: "Papel periodico", cantidad: 0, valorDocena: 0, costoUnidad: 0, valorVenta: 0,   imagen: "https://labodegaeconomica.com/cdn/shop/products/PapelperiodicoPliegoxUNIDAD.jpg?v=1674515795"  },
+            {articulo: "Block carta", cantidad: 0, valorDocena: 0, costoUnidad: 0, valorVenta: 0,  imagen: "https://lagarza.com.co/rails/active_storage/representations/proxy/eyJfcmFpbHMiOnsiZGF0YSI6NTA1Mjg3LCJwdXIiOiJibG9iX2lkIn19--8613a4f0b592bb708edaf4c584c119100c56e254/eyJfcmFpbHMiOnsiZGF0YSI6eyJmb3JtYXQiOiJqcGciLCJyZXNpemVfdG9fZml0IjpbODAwLDgwMF19LCJwdXIiOiJ2YXJpYXRpb24ifX0=--1420d7fd3d20057726f0ef3c0043db24ca0403be/block-carta-rayas-pappyer-600x600.jpg?locale=es"        },
+            {articulo: "Block oficio", cantidad: 0, valorDocena: 0, costoUnidad: 0, valorVenta: 0, imagen: "https://lagarza.com.co/rails/active_storage/blobs/proxy/eyJfcmFpbHMiOnsiZGF0YSI6NTA4MDMsInB1ciI6ImJsb2JfaWQifX0=--de8bbf3f85fc8bdd6487d50734cd14196bdfd181/block%20oficio%20mu.jpg?locale=es"         },
+            {articulo: "Marcadores permanente", cantidad: 0, valorDocena: 0, costoUnidad: 0, valorVenta: 0, imagen: "https://lamariposadeleon.com.mx/wp-content/uploads/2020/03/338-115-000001-.jpg"      },
+            {articulo: "Marcador borrable", cantidad: 0, valorDocena: 0, costoUnidad: 0, valorVenta: 0, imagen: "https://triton.com.co/wp-content/uploads/2022/09/5363BR-marcador-borrable-linea-uso-diario-triton-medellin-colombia.jpg"  },
+            {articulo: "Colores", cantidad: 0, valorDocena: 0, costoUnidad: 0, valorVenta: 0, imagen: "https://www.durban.cl/assets/img/productos/pub/05051098-2.jpg" },
+            {articulo: "Marcadores de colores", cantidad: 0, valorDocena: 0, costoUnidad: 0, valorVenta: 0, imagen: "https://labodegaeconomica.com/cdn/shop/products/Plumones-PANDA-COLOR-FIBRE-TIP-PENS-X12-Colores_jpg.jpg?v=1660352033"},
+            {articulo: "Borrador peq", cantidad: 0, valorDocena: 0, costoUnidad: 0, valorVenta: 0, imagen: "https://medios.papeleriamodelo.com/wp-content/uploads/2015/06/borrador-nata-624.jpg"},
+            {articulo: "Sobre manila carta", cantidad: 0, valorDocena: 0, costoUnidad: 0, valorVenta: 0, imagen: "https://comercialpapelera.com.co/tienda/484-large_default/sobre-manila-tamao-carta-100-und.jpg"},
+            {articulo: "Plastilina peq", cantidad: 0, valorDocena: 0, costoUnidad: 0, valorVenta: 0, imagen: "https://tauro.com.co/wp-content/uploads/2020/05/productos-marfil-arte-y-manualidades-plastilina-corta-9-colores.jpg"},
+            {articulo: "Sacapunta plastico peq", cantidad: 0, valorDocena: 0, costoUnidad: 0, valorVenta: 0, imagen: "https://unionpapelera.com.mx/pub/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/1/8/18788_1.jpg"},
+            {articulo: "Colbon gran", cantidad: 0, valorDocena: 0, costoUnidad: 0, valorVenta: 0},
+            {articulo: "Colores largo", cantidad: 0, valorDocena: 0, costoUnidad: 0, valorVenta: 0},
+            {articulo: "Lapiz economico pointer", cantidad: 0, valorDocena: 0, costoUnidad: 0, valorVenta: 0},
+            {articulo: "Lapiz paper mate", cantidad: 0, valorDocena: 0, costoUnidad: 0, valorVenta: 0},
+            {articulo: "Vinilo grande", cantidad: 0, valorDocena: 0, costoUnidad: 0, valorVenta: 0},
+            {articulo: "Lapiz de dibujo 6B", cantidad: 0, valorDocena: 0, costoUnidad: 0, valorVenta: 0},
+            {articulo: "Lapiz de dibujo 2B", cantidad: 0, valorDocena: 0, costoUnidad: 0, valorVenta: 0},
+            {articulo: "Papel aluminio 7m", cantidad: 0, valorDocena: 0, costoUnidad: 0, valorVenta: 0},
+            {articulo: "Foamy lamina normal", cantidad: 0, valorDocena: 0, costoUnidad: 0, valorVenta: 0},
+            {articulo: "Foamy 1/8 normal", cantidad: 0, valorDocena: 0, costoUnidad: 0, valorVenta: 0},
+            {articulo: "Foamy escarchado lamina", cantidad: 0, valorDocena: 0, costoUnidad: 0, valorVenta: 0},
+            {articulo: "Foamy lamina 1/8 escarchado", cantidad: 0, valorDocena: 0, costoUnidad: 0, valorVenta: 0},
+            {articulo: "Papel fotografico adhesivo", cantidad: 0, valorDocena: 0, costoUnidad: 0, valorVenta: 0},
+            {articulo: "Lana de colores", cantidad: 0, valorDocena: 0, costoUnidad: 0, valorVenta: 0},
+            {articulo: "Tempera caja", cantidad: 0, valorDocena: 0, costoUnidad: 0, valorVenta: 0},
+            {articulo: "Tempera parchesito", cantidad: 0, valorDocena: 0, costoUnidad: 0, valorVenta: 0},
+            {articulo: "Tijeras punta roma", cantidad: 0, valorDocena: 0, costoUnidad: 0, valorVenta: 0},
+            {articulo: "Lapicero eterna", cantidad: 0, valorDocena: 0, costoUnidad: 0, valorVenta: 0},
+            {articulo: "Lapicero marfil negro", cantidad: 0, valorDocena: 0, costoUnidad: 0, valorVenta: 0},
+            {articulo: "Compas", cantidad: 0, valorDocena: 0, costoUnidad: 0, valorVenta: 0},
+            {articulo: "Removedor de uñas", cantidad: 0, valorDocena: 0, costoUnidad: 0, valorVenta: 0},
+            {articulo: "Removedor de uñas peq", cantidad: 0, valorDocena: 0, costoUnidad: 0, valorVenta: 0},
+            {articulo: "Alcancia", cantidad: 0, valorDocena: 0, costoUnidad: 0, valorVenta: 0},
+            {articulo: "Aceite de coco sobre", cantidad: 0, valorDocena: 0, costoUnidad: 0, valorVenta: 0},
+            {articulo: "Aceite de argan sobre", cantidad: 0, valorDocena: 0, costoUnidad: 0, valorVenta: 0},
+            {articulo: "Palito de paleta", cantidad: 0, valorDocena: 0, costoUnidad: 0, valorVenta: 0},
+            {articulo: "Palo de chuzo", cantidad: 0, valorDocena: 0, costoUnidad: 0, valorVenta: 0},
+            {articulo: "Vaporizante", cantidad: 0, valorDocena: 0, costoUnidad: 0, valorVenta: 0},
+            {articulo: "Papel fotografico 230g", cantidad: 0, valorDocena: 0, costoUnidad: 0, valorVenta: 0},
+            {articulo: "Bolsa de regalo papel mediana", cantidad: 0, valorDocena: 0, costoUnidad: 0, valorVenta: 0},
+            {articulo: "Algodón grande", cantidad: 0, valorDocena: 0, costoUnidad: 0, valorVenta:  0},
+            {articulo: "Copito", cantidad: 0, valorDocena: 0, costoUnidad: 0, valorVenta: 0},
+            {articulo: "Cinta doble faz", cantidad: 0, valorDocena: 0, costoUnidad: 0, valorVenta: 0},
+            {articulo: "Globo R12", cantidad: 0, valorDocena: 0, costoUnidad: 0, valorVenta: 0},
+            {articulo: "Removedor de cuticulas", cantidad: 0, valorDocena: 0, costoUnidad: 0, valorVenta: 0},
+            {articulo: "Gota magica", cantidad: 0, valorDocena: 0, costoUnidad: 0, valorVenta: 0},
+            {articulo: "Pinta labios magico", cantidad: 0, valorDocena: 0, costoUnidad: 0, valorVenta: 0},
+            {articulo: "Limas carton", cantidad: 0, valorDocena: 0, costoUnidad: 0, valorVenta: 0},
+            {articulo: "Lima metalica", cantidad: 0, valorDocena: 0, costoUnidad: 0, valorVenta: 0},
+            {articulo: "Corta cuticula", cantidad: 0, valorDocena: 0, costoUnidad: 0, valorVenta: 0},
+            {articulo: "Ganchos grande caiman", cantidad: 0, valorDocena: 0, costoUnidad: 0, valorVenta: 0},
+            {articulo: "Silicona barra delgada", cantidad: 0, valorDocena: 0, costoUnidad: 0, valorVenta: 0},
+            {articulo: "Silicona barra gruesa", cantidad: 0, valorDocena: 0, costoUnidad: 0, valorVenta: 0},
+            {articulo: "Lapicero paper mate rojo", cantidad: 0, valorDocena: 0, costoUnidad: 0, valorVenta: 0},
+            {articulo: "Lapicero retracti eterna", cantidad: 0, valorDocena: 0, costoUnidad: 0, valorVenta: 0},
+            {articulo: "Uñas postisa decorada", cantidad: 0, valorDocena: 0, costoUnidad: 0, valorVenta:0}
+        ];
+
+        const iconos = {
+            'cuaderno': 'book', 'colbon': 'fill-drip', 'pegamento': 'tape', 'cartulina': 'file',
+            'papel': 'file-alt', 'marcador': 'marker', 'lapiz': 'pencil-alt', 'borrador': 'eraser',
+            'plastilina': 'hand-holding-heart', 'sacapunta': 'pencil-ruler', 'foamy': 'shapes',
+            'tempera': 'paint-brush', 'tijera': 'cut', 'compas': 'compass', 'pincel': 'paint-brush',
+            'default': 'box'
+        };
+
+        let filteredData = [...productos];
+
+        function getIconForProduct(name) {
+            const nameLower = name.toLowerCase();
+            for (let key in iconos) {
+                if (nameLower.includes(key)) {
+                    return iconos[key];
+                }
+            }
+            return iconos.default;
+        }
+
+        function formatMoney(value) {
+            return new Intl.NumberFormat('es-CO', {
+                style: 'currency',
+                currency: 'COP',
+                minimumFractionDigits: 0
+            }).format(value);
+        }
+
+        function handleImageUpload(event) {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const preview = document.getElementById('imagePreview');
+                    preview.src = e.target.result;
+                    preview.classList.add('active');
+                    document.getElementById('productImageUrl').value = e.target.result;
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        function renderProducts() {
+            const container = document.getElementById('productsContainer');
+            const noResults = document.getElementById('noResults');
+            
+            container.innerHTML = '';
+
+            if (filteredData.length === 0) {
+                noResults.style.display = 'block';
+                return;
+            }
+
+            noResults.style.display = 'none';
+
+            filteredData.forEach((producto, index) => {
+                const card = document.createElement('div');
+                card.className = 'product-card';
+                
+                const hasImage = producto.imagen && producto.imagen.trim() !== '';
+                
+                card.innerHTML = `
+                    <div class="product-image-container">
+                        ${hasImage ? 
+                            `<img src="${producto.imagen}" alt="${producto.articulo}" class="product-image" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                            <div class="product-icon-fallback" style="display:none;">
+                                <i class="fas fa-${getIconForProduct(producto.articulo)}"></i>
+                            </div>` :
+                            `<div class="product-icon-fallback">
+                                <i class="fas fa-${getIconForProduct(producto.articulo)}"></i>
+                            </div>`
+                        }
+                    </div>
+                    <div class="product-content">
+                        <div class="product-name">${producto.articulo}</div>
+                        
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function filterProducts() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            filteredData = productos.filter(producto => 
+                producto.articulo.toLowerCase().includes(searchTerm)
+            );
+            renderProducts();
+        }
+
+        function openAddModal() {
+            document.getElementById('modalTitle').textContent = 'Agregar Producto';
+            document.getElementById('productForm').reset();
+            document.getElementById('productIndex').value = '';
+            document.getElementById('imagePreview').classList.remove('active');
+            document.getElementById('productModal').classList.add('active');
+        }
+
+        function editProduct(index) {
+            const producto = productos[index];
+            document.getElementById('modalTitle').textContent = 'Editar Producto';
+            document.getElementById('productIndex').value = index;
+            document.getElementById('productName').value = producto.articulo;
+            document.getElementById('productQuantity').value = producto.cantidad;
+            document.getElementById('productDocena').value = producto.valorDocena;
+            document.getElementById('productCosto').value = producto.costoUnidad;
+            document.getElementById('productVenta').value = producto.valorVenta;
+            document.getElementById('productImageUrl').value = producto.imagen || '';
+            
+            const preview = document.getElementById('imagePreview');
+            if (producto.imagen) {
+                preview.src = producto.imagen;
+                preview.classList.add('active');
+            } else {
+                preview.classList.remove('active');
+            }
+            
+            document.getElementById('productModal').classList.add('active');
+        }
+
+        function deleteProduct(index) {
+            if (confirm('¿Estás seguro de eliminar este producto?')) {
+                productos.splice(index, 1);
+                filterProducts();
+            }
+        }
+
+        function closeModal() {
+            document.getElementById('productModal').classList.remove('active');
+        }
+
+        function exportToCSV() {
+            let csv = 'Artículo,Cantidad,Valor Docena,Costo Unidad,Valor Venta,Imagen\n';
+            productos.forEach(producto => {
+                csv += `"${producto.articulo}",${producto.cantidad},${producto.valorDocena},${producto.costoUnidad},${producto.valorVenta},"${producto.imagen || ''}"\n`;
+            });
+
+            const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+            const link = document.createElement('a');
+            const url = URL.createObjectURL(blob);
+            
+            link.setAttribute('href', url);
+            link.setAttribute('download', 'catalogo_pipiolo.csv');
+            link.style.visibility = 'hidden';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+
+        document.getElementById('searchInput').addEventListener('input', filterProducts);
+
+        document.getElementById('productImageUrl').addEventListener('input', function() {
+            const url = this.value;
+            const preview = document.getElementById('imagePreview');
+            if (url) {
+                preview.src = url;
+                preview.classList.add('active');
+            } else {
+                preview.classList.remove('active');
+            }
+        });
+
+        document.getElementById('productForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const index = document.getElementById('productIndex').value;
+            const producto = {
+                articulo: document.getElementById('productName').value,
+                cantidad: parseInt(document.getElementById('productQuantity').value),
+                valorDocena: parseFloat(document.getElementById('productDocena').value),
+                costoUnidad: parseFloat(document.getElementById('productCosto').value),
+                valorVenta: parseFloat(document.getElementById('productVenta').value),
+                imagen: document.getElementById('productImageUrl').value || ''
+            };
+
+            if (index === '') {
+                productos.push(producto);
+            } else {
+                productos[parseInt(index)] = producto;
+            }
+
+            closeModal();
+            filterProducts();
+        });
+
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Gracias por tu mensaje. Te contactaremos pronto.');
+            this.reset();
+        });
+
+        document.getElementById('productModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeModal();
+            }
+        });
+
+        renderProducts();
+
+        // Deshabilitar clic derecho en toda la página
+        document.addEventListener('contextmenu', function(e) {
+            e.preventDefault();
+            return false;
+        });
+
+        // Deshabilitar teclas de desarrollador
+        document.addEventListener('keydown', function(e) {
+            // F12, Ctrl+Shift+I, Ctrl+Shift+J, Ctrl+U
+            if (e.keyCode === 123 || 
+                (e.ctrlKey && e.shiftKey && e.keyCode === 73) ||
+                (e.ctrlKey && e.shiftKey && e.keyCode === 74) ||
+                (e.ctrlKey && e.keyCode === 85)) {
+                e.preventDefault();
+                return false;
+            }
+        });
+
+        // Deshabilitar selección de texto y arrastrar imágenes
+        document.addEventListener('selectstart', function(e) {
+            if (e.target.tagName !== 'INPUT' && e.target.tagName !== 'TEXTAREA') {
+                e.preventDefault();
+                return false;
+            }
+        });
+
+        document.addEventListener('dragstart', function(e) {
+            if (e.target.tagName === 'IMG') {
+                e.preventDefault();
+                return false;
+            }
+        });
+    </script>
+</body>
+</html>
